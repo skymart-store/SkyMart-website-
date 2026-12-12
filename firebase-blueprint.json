@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A grocery or clothing product listed in the SkyMart storefront.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique product identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nameEn": {
+          "type": "string",
+          "description": "Product name in English.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "nameBn": {
+          "type": "string",
+          "description": "Product name in Bengali.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "descriptionEn": {
+          "type": "string",
+          "description": "Product description in English.",
+          "maxLength": 600
+        },
+        "descriptionBn": {
+          "type": "string",
+          "description": "Product description in Bengali.",
+          "maxLength": 600
+        },
+        "category": {
+          "type": "string",
+          "description": "Top-level SkyMart category.",
+          "enum": ["grocery", "clothes"]
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in INR."
+        },
+        "unitEn": {
+          "type": "string",
+          "description": "Unit or size label in English.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "unitBn": {
+          "type": "string",
+          "description": "Unit or size label in Bengali.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Asset URL or SVG token for the product.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available inventory count."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the item is currently available."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the product is highlighted on the storefront."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Available pack sizes or apparel sizes (max 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "nameEn",
+        "nameBn",
+        "descriptionEn",
+        "descriptionBn",
+        "category",
+        "price",
+        "unitEn",
+        "unitBn",
+        "imageUrl",
+        "stock",
+        "inStock",
+        "featured",
+        "variants",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile and saved home delivery details, isolated per owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Customer full name.",
+          "maxLength": 100
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Verified mobile phone number.",
+          "maxLength": 25
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional email address.",
+          "maxLength": 160
+        },
+        "defaultAddress": {
+          "type": "object",
+          "description": "Saved home delivery address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "phoneNumber", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer home-delivery order for groceries and clothing.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique order document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "description": "Human-readable order code.",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Recipient full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Recipient contact number.",
+          "minLength": 6,
+          "maxLength": 25
+        },
+        "deliveryAddress": {
+          "type": "object",
+          "description": "Structured home delivery address."
+        },
+        "deliverySlot": {
+          "type": "string",
+          "description": "Preferred delivery window.",
+          "enum": ["express", "morning", "afternoon", "evening"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Selected payment option.",
+          "enum": ["cod", "upi_on_delivery"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered line items (1 to 30)."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal."
+        },
+        "deliveryFee": {
+          "type": "number",
+          "description": "Home delivery charge."
+        },
+        "total": {
+          "type": "number",
+          "description": "Final order total."
+        },
+        "status": {
+          "type": "string",
+          "description": "Order fulfillment status.",
+          "enum": ["pending", "confirmed", "out_for_delivery", "delivered", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerPhone",
+        "deliveryAddress",
+        "deliverySlot",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized SkyMart administrator role record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalog for grocery and clothing items; admin-only writes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and delivery address isolated to owner and admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer home-delivery orders scoped to owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role directory managed strictly by admins."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "SkyMart",
+  "description": "Responsive bilingual (Bengali & English) grocery and clothing shopping website with Firebase mobile OTP login, home delivery checkout, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
